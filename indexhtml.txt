@@ -1,0 +1,372 @@
+index.html
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحة تركيز | رفيقك الهادئ لإدارة ADHD</title>
+    <!-- استيراد خط Tajawal المريح للقراءة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons للأيقونات الهادئة والواضحة -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        primarySoft: 'var(--color-primary-soft)',
+                        primaryHover: 'var(--color-primary-hover)',
+                        bgMain: 'var(--color-bg-main)',
+                        bgCard: 'var(--color-bg-card)',
+                        textMain: 'var(--color-text-main)',
+                        textMuted: 'var(--color-text-muted)',
+                        borderSoft: 'var(--color-border-soft)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* متغيرات الألوان للثيمات الأربعة الهادئة (الوضع الفاتح والداكن) */
+        :root, [data-theme="sage"] {
+            --color-primary: #5B8266;
+            --color-primary-soft: #EBF2ED;
+            --color-primary-hover: #4A6D54;
+            --color-bg-main: #F7F9F7;
+            --color-bg-card: #FFFFFF;
+            --color-text-main: #243328;
+            --color-text-muted: #617366;
+            --color-border-soft: #DCE5DE;
+        }
+        .dark[data-theme="sage"], .dark [data-theme="sage"] {
+            --color-primary: #7FA88B;
+            --color-primary-soft: #223026;
+            --color-primary-hover: #92BA9E;
+            --color-bg-main: #141C16;
+            --color-bg-card: #1C261F;
+            --color-text-main: #E6EFE8;
+            --color-text-muted: #98AB9D;
+            --color-border-soft: #2B3B30;
+        }
+
+        [data-theme="blue"] {
+            --color-primary: #547A8C;
+            --color-primary-soft: #EAF1F5;
+            --color-primary-hover: #436473;
+            --color-bg-main: #F5F8FA;
+            --color-bg-card: #FFFFFF;
+            --color-text-main: #213138;
+            --color-text-muted: #5E727A;
+            --color-border-soft: #D8E3E8;
+        }
+        .dark[data-theme="blue"], .dark [data-theme="blue"] {
+            --color-primary: #7AA3B8;
+            --color-primary-soft: #1F2D36;
+            --color-primary-hover: #8FB6C9;
+            --color-bg-main: #121A1F;
+            --color-bg-card: #19242B;
+            --color-text-main: #E4EEF2;
+            --color-text-muted: #92A7B3;
+            --color-border-soft: #273742;
+        }
+
+        [data-theme="sand"] {
+            --color-primary: #A67C52;
+            --color-primary-soft: #F7F1EB;
+            --color-primary-hover: #8C6640;
+            --color-bg-main: #FAF7F2;
+            --color-bg-card: #FFFFFF;
+            --color-text-main: #382B1E;
+            --color-text-muted: #7A6B5C;
+            --color-border-soft: #E8DFD5;
+        }
+        .dark[data-theme="sand"], .dark [data-theme="sand"] {
+            --color-primary: #C49A6C;
+            --color-primary-soft: #30261D;
+            --color-primary-hover: #D4AC80;
+            --color-bg-main: #1C1712;
+            --color-bg-card: #261F18;
+            --color-text-main: #F2EBE4;
+            --color-text-muted: #B0A192;
+            --color-border-soft: #3B3026;
+        }
+
+        [data-theme="lavender"] {
+            --color-primary: #7B6D96;
+            --color-primary-soft: #F1EEF7;
+            --color-primary-hover: #65587D;
+            --color-bg-main: #F8F6FA;
+            --color-bg-card: #FFFFFF;
+            --color-text-main: #2B2536;
+            --color-text-muted: #6C637A;
+            --color-border-soft: #E2DCEB;
+        }
+        .dark[data-theme="lavender"], .dark [data-theme="lavender"] {
+            --color-primary: #9E8FC2;
+            --color-primary-soft: #282333;
+            --color-primary-hover: #B1A3D4;
+            --color-bg-main: #17141D;
+            --color-bg-card: #201C29;
+            --color-text-main: #ECE8F2;
+            --color-text-muted: #A399B3;
+            --color-border-soft: #322B40;
+        }
+
+        body {
+            background-color: var(--color-bg-main);
+            color: var(--color-text-main);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .card-surface {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border-soft);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+        }
+
+        /* شريط تمرير مريح وناعم */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border-soft);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-text-muted);
+        }
+
+        /* تأثير النبض الهادئ للمؤقت أو الميكروفون */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.04); opacity: 0.85; }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.5s infinite ease-in-out;
+        }
+
+        /* وضع التركيز العميق */
+        body.deep-focus-mode #sidebar,
+        body.deep-focus-mode #mobile-header,
+        body.deep-focus-mode #brain-dump-panel {
+            display: none !important;
+        }
+        body.deep-focus-mode #main-content {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body data-theme="sage" class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-primarySoft selection:text-primary">
+
+    <!-- نظام الإشعارات اللطيفة (Toast Notification) بديل alert() -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- نافذة تسجيل الدخول / إنشاء الحساب (Auth Modal) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="card-surface w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-primarySoft text-primary flex items-center justify-center text-2xl">
+                        <i class="ph-duotone ph-plant"></i>
+                    </div>
+                    <div>
+                        <h2 id="auth-title" class="text-xl font-bold">مرحباً بك في مساحة تركيز</h2>
+                        <p class="text-sm text-textMuted">أنشئ مساحتك الخاصة الهادئة والآمنة</p>
+                    </div>
+                </div>
+                <button id="close-auth-btn" onclick="toggleAuthModal(false)" class="p-2 rounded-xl text-textMuted hover:bg-primarySoft hover:text-primary hidden">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">الاسم أو اللقب المفضل</label>
+                    <input type="text" id="auth-name" required placeholder="مثال: سارة، أحمد..."
+                        class="w-full px-4 py-3 rounded-2xl bg-bgMain border border-borderSoft focus:outline-none focus:border-primary transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">البريد الإلكتروني</label>
+                    <input type="email" id="auth-email" required placeholder="name@example.com" dir="ltr"
+                        class="w-full px-4 py-3 rounded-2xl bg-bgMain border border-borderSoft focus:outline-none focus:border-primary transition text-right">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">اختر أيقونتك الرمزية الهادئة</label>
+                    <div class="grid grid-cols-5 gap-2" id="avatar-selector">
+                        <button type="button" onclick="selectAvatar('🌿')" class="avatar-opt active-avatar text-2xl p-3 rounded-2xl border-2 border-primary bg-primarySoft flex items-center justify-center transition">🌿</button>
+                        <button type="button" onclick="selectAvatar('🌊')" class="avatar-opt text-2xl p-3 rounded-2xl border border-borderSoft hover:bg-primarySoft flex items-center justify-center transition">🌊</button>
+                        <button type="button" onclick="selectAvatar('☁️')" class="avatar-opt text-2xl p-3 rounded-2xl border border-borderSoft hover:bg-primarySoft flex items-center justify-center transition">☁️</button>
+                        <button type="button" onclick="selectAvatar('🦊')" class="avatar-opt text-2xl p-3 rounded-2xl border border-borderSoft hover:bg-primarySoft flex items-center justify-center transition">🦊</button>
+                        <button type="button" onclick="selectAvatar('✨')" class="avatar-opt text-2xl p-3 rounded-2xl border border-borderSoft hover:bg-primarySoft flex items-center justify-center transition">✨</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-primary hover:bg-primaryHover text-white font-bold shadow-sm transition mt-2">
+                    بدء رحلتي الهادئة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- شريط علوي للهواتف المحمولة -->
+    <header id="mobile-header" class="md:hidden card-surface px-4 py-3 flex items-center justify-between sticky top-0 z-30 border-b">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center text-xl">
+                <i class="ph-fill ph-sparkle"></i>
+            </div>
+            <span class="font-bold text-lg">مساحة تركيز</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-primarySoft text-primary" aria-label="تبديل السطوع">
+                <i id="mobile-theme-icon" class="ph-duotone ph-moon text-xl"></i>
+            </button>
+            <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-primarySoft text-primary" aria-label="القائمة">
+                <i class="ph ph-list text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية (Sidebar) -->
+    <aside id="sidebar" class="fixed inset-y-0 right-0 z-40 w-72 card-surface border-l flex flex-col justify-between p-5 transform translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out">
+        <div>
+            <!-- الشعار -->
+            <div class="flex items-center justify-between mb-7 px-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl shadow-sm">
+                        <i class="ph-fill ph-sparkle"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-xl tracking-tight">مساحة تركيز</h1>
+                        <p class="text-xs text-textMuted">بيئة مصممة لعقلك</p>
+                    </div>
+                </div>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-textMuted hover:bg-primarySoft">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- بطاقة المستخدم المصغرة -->
+            <div onclick="switchTab('settings')" class="cursor-pointer p-3.5 rounded-2xl bg-primarySoft/70 hover:bg-primarySoft border border-borderSoft mb-6 flex items-center gap-3 transition">
+                <div id="sidebar-avatar" class="w-11 h-11 rounded-2xl bg-bgCard flex items-center justify-center text-2xl shadow-sm">🌿</div>
+                <div class="overflow-hidden flex-1">
+                    <p id="sidebar-username" class="font-bold text-sm truncate">ضيف مميز</p>
+                    <p id="sidebar-email" class="text-xs text-textMuted truncate">انقر لتخصيص حسابك</p>
+                </div>
+                <i class="ph ph-caret-left text-textMuted"></i>
+            </div>
+
+            <!-- روابط التنقل الرئيسية -->
+            <nav class="space-y-1.5" id="nav-links">
+                <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-bold text-sm transition bg-primary text-white shadow-sm">
+                    <i class="ph-duotone ph-list-checks text-xl"></i>
+                    <span>مفتت المهام الذكي</span>
+                </button>
+                <button onclick="switchTab('focus')" data-tab="focus" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-medium text-sm text-textMuted hover:bg-primarySoft hover:text-primary transition">
+                    <i class="ph-duotone ph-timer text-xl"></i>
+                    <span>مساحة التركيز والأفكار</span>
+                </button>
+                <button onclick="switchTab('assistant')" data-tab="assistant" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-medium text-sm text-textMuted hover:bg-primarySoft hover:text-primary transition">
+                    <i class="ph-duotone ph-chat-teardrop-text text-xl"></i>
+                    <span id="nav-assistant-name">رفيقك الذكي (نور)</span>
+                </button>
+                <button onclick="switchTab('writer')" data-tab="writer" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-medium text-sm text-textMuted hover:bg-primarySoft hover:text-primary transition">
+                    <i class="ph-duotone ph-pen-nib text-xl"></i>
+                    <span>رفيق الكتابة المنظمة</span>
+                </button>
+                <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl font-medium text-sm text-textMuted hover:bg-primarySoft hover:text-primary transition">
+                    <i class="ph-duotone ph-sliders text-xl"></i>
+                    <span>الإعدادات والمظهر</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- تذييل الشريط الجانبي: تبديل السطوع السريع + رسالة لطيفة -->
+        <div class="pt-4 border-t border-borderSoft space-y-3">
+            <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-bgMain border border-borderSoft hover:border-primary text-sm font-medium transition">
+                <span class="flex items-center gap-2">
+                    <i id="sidebar-theme-icon" class="ph-duotone ph-moon text-lg text-primary"></i>
+                    <span id="sidebar-theme-text">الوضع الداكن المريح</span>
+                </span>
+                <span class="w-8 h-4 rounded-full bg-primarySoft relative inline-flex items-center p-0.5">
+                    <span id="dark-toggle-dot" class="w-3 h-3 rounded-full bg-primary transition-transform duration-300"></span>
+                </span>
+            </button>
+            <p class="text-xs text-center text-textMuted px-2 leading-relaxed">
+                "خطوة صغيرة واحدة تكفي. لا بأس بالتقدم ببطء."
+            </p>
+        </div>
+    </aside>
+
+    <!-- خلفية معتمة عند فتح القائمة في الجوال -->
+    <div id="mobile-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/30 z-30 hidden md:hidden backdrop-blur-xs"></div>
+
+    <!-- المحتوى الرئيسي (Main Content Area) -->
+    <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- =================================================================== -->
+        <!-- 1. قسم مفتت المهام الذكي (Task Breaker) -->
+        <!-- =================================================================== -->
+        <section id="tab-tasks" class="tab-section space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">مفتت المهام الذكي</h2>
+                    <p class="text-textMuted text-sm sm:text-base mt-1">حوّل المهام الكبيرة المربكة إلى خطوات صغيرة جداً يسهل البدء بها فوراً.</p>
+                </div>
+                <!-- شريط التقدم العام اليومي -->
+                <div class="card-surface px-5 py-3.5 rounded-2xl flex items-center gap-4 min-w-[240px]">
+                    <div class="flex-1">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span>مسار التقدم</span>
+                            <span id="overall-progress-text" class="text-primary">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-primarySoft rounded-full overflow-hidden">
+                            <div id="overall-progress-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="milestone-badge" class="w-10 h-10 rounded-xl bg-primarySoft text-primary flex items-center justify-center text-xl" title="مستوى الإنجاز">
+                        🌱
+                    </div>
+                </div>
+            </div>
+
+            <!-- صندوق إضافة مهمة جديدة وتفتيتها -->
+            <div class="card-surface p-5 sm:p-6 rounded-3xl shadow-xs space-y-4">
+                <div class="flex flex-col lg:flex-row gap-3">
+                    <input type="text" id="new-task-input" placeholder="ما المهمة التي تشعر أنها ثقيلة أو معقدة؟ (مثال: ترتيب الغرفة، كتابة تقرير العمل...)"
+                        class="flex-1 px-4 py-3.5 rounded-2xl bg-bgMain border border-borderSoft focus:outline-none focus:border-primary text-base transition">
+
+                    <select id="new-task-category" class="px-4 py-3.5 rounded-2xl bg-bgMain border border-borderSoft focus:outline-none focus:border-primary text-sm font-medium">
+                        <option value="work">💼 عمل / دراسة</option>
+                        <option value="urgent">⚡ عاجل ومهم</option>
+                        <option value="self">🌿 عناية بالذات</option>
+                        <option value="home">🏡 منزل وتنظيم</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <span class="text-xs text-textMuted flex items-center gap-1.5">
+                        <i class="ph-duotone ph-magic-wand text-primary text-base"></i>
+                        يمكن للذكاء الاصطناعي تقسيم المهمة لخطوات لا تستغرق أكثر من دقيقتين لكل خطوة!
+                    </span>
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                        <button onclick="addTask(false)" class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-primarySoft hover:bg-primary/20 text-primary font-bold text-sm transition">
+                            + إضافة كـ مهمة عادية
+                        </button>
+                        <button id="a
